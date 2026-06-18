@@ -1,0 +1,208 @@
+{
+  "fibonacci": [1, 2, 3, 5, 8],
+  "sizeLabels": { "1": "XS", "2": "S", "3": "M", "5": "L", "8": "XL" },
+  "dimensions": [
+    {
+      "id": 1,
+      "code": "D01",
+      "name": "Business Rules",
+      "group": "functional",
+      "cv_pct": 19.2,
+      "cv_status": "moderate",
+      "cv_note": "Falls to 15.9% for story maturity > 3",
+      "when_to_apply": "Always — every story has at least some business logic",
+      "sizing": [
+        { "size": "XS", "score": 1, "criteria": "Single-step validation or trivial conditional (e.g., required field check)" },
+        { "size": "S",  "score": 2, "criteria": "Linear sequence of validations with no branching" },
+        { "size": "M",  "score": 3, "criteria": "Few phases or a small set of decisions (2–3 branches)" },
+        { "size": "L",  "score": 5, "criteria": "Multiple phases and decisions across the flow" },
+        { "size": "XL", "score": 8, "criteria": "Many phases and/or many decisions; complex state machine" }
+      ]
+    },
+    {
+      "id": 2,
+      "code": "D02",
+      "name": "Interface Elements",
+      "group": "functional",
+      "cv_pct": 40.1,
+      "cv_status": "high",
+      "cv_note": "Maturity-dependent: falls to 22.6% for story maturity > 3",
+      "when_to_apply": "When the story involves any user interface (screens, forms, widgets)",
+      "sizing": [
+        { "size": "S",  "score": 2, "criteria": "Up to 5 static elements in an existing UI context" },
+        { "size": "M",  "score": 3, "criteria": "Up to 5 static elements in a new UI context" },
+        { "size": "L",  "score": 5, "criteria": "Up to 5 dynamic elements in an existing UI context" },
+        { "size": "XL", "score": 8, "criteria": "Up to 5 dynamic elements in a new UI context" }
+      ]
+    },
+    {
+      "id": 3,
+      "code": "D03",
+      "name": "Roles / Permissions",
+      "group": "functional",
+      "cv_pct": 33.2,
+      "cv_status": "high",
+      "cv_note": "Maturity-dependent: falls to 17.2% for story maturity > 3",
+      "when_to_apply": "When the story has different behaviors or access levels per user type",
+      "sizing": [
+        { "size": "S",  "score": 2, "criteria": "Same permissions for all users — no differentiation" },
+        { "size": "M",  "score": 3, "criteria": "Multiple roles at the same depth level (e.g., admin vs. viewer, same hierarchy)" },
+        { "size": "L",  "score": 5, "criteria": "Roles spanning two or more depth levels (e.g., org → team → member)" }
+      ]
+    },
+    {
+      "id": 4,
+      "code": "D04",
+      "name": "Solution Variabilities",
+      "group": "functional",
+      "cv_pct": 47.1,
+      "cv_status": "critical",
+      "cv_note": "Intrinsic to prompt — logic loop in decision tree. Flag score with low-confidence warning",
+      "when_to_apply": "When behavior or output changes based on a configurable parameter or context",
+      "sizing": [
+        { "size": "S",  "score": 2, "criteria": "Single solution path — no parametric variation" },
+        { "size": "M",  "score": 3, "criteria": "Minor parametric variation (e.g., toggle a feature on/off)" },
+        { "size": "XL", "score": 8, "criteria": "Solution varies significantly with the parameter (e.g., different flows per tenant/product type)" }
+      ]
+    },
+    {
+      "id": 5,
+      "code": "D05",
+      "name": "Boundaries",
+      "group": "functional",
+      "cv_pct": 44.6,
+      "cv_status": "critical",
+      "cv_note": "Intrinsic to prompt — scale conflicts. Flag score with low-confidence warning",
+      "when_to_apply": "When the story communicates with systems, devices, or services outside its own module",
+      "sizing": [
+        { "size": "XS", "score": 1, "criteria": "Self-contained — no external dependency" },
+        { "size": "M",  "score": 3, "criteria": "Physical device boundary (e.g., card reader, printer)" },
+        { "size": "L",  "score": 5, "criteria": "Remote service with perennial (stable, always-available) data" },
+        { "size": "XL", "score": 8, "criteria": "Remote service with ethereal data (unreliable, event-driven, or real-time)" }
+      ]
+    },
+    {
+      "id": 6,
+      "code": "D06",
+      "name": "Domain Entities",
+      "group": "functional",
+      "cv_pct": 38.6,
+      "cv_status": "high",
+      "cv_note": "Maturity-dependent — improves on well-specified stories",
+      "when_to_apply": "Always — count every domain entity the story reads from or writes to",
+      "sizing": [
+        { "size": "XS", "score": 1, "criteria": "1 entity" },
+        { "size": "S",  "score": 2, "criteria": "2–3 entities" },
+        { "size": "M",  "score": 3, "criteria": "4–5 entities" },
+        { "size": "L",  "score": 5, "criteria": "6–7 entities" },
+        { "size": "XL", "score": 8, "criteria": "More than 7 entities" }
+      ]
+    },
+    {
+      "id": 7,
+      "code": "D07",
+      "name": "New Domain Entities",
+      "group": "functional",
+      "cv_pct": 24.8,
+      "cv_status": "moderate",
+      "cv_note": "Only score when the story creates or substantially changes the data model",
+      "when_to_apply": "Only when the story introduces new entities or significant structural changes to existing ones",
+      "sizing": [
+        { "size": "M",  "score": 3, "criteria": "New attributes or relationships on up to 3 existing entities (no new tables/collections)" },
+        { "size": "L",  "score": 5, "criteria": "Up to 3 brand-new entities added to the domain model" }
+      ]
+    },
+    {
+      "id": 8,
+      "code": "D08",
+      "name": "Background Processes",
+      "group": "functional",
+      "cv_pct": 21.4,
+      "cv_status": "moderate",
+      "cv_note": "Score 0 if the story has no async or background processing",
+      "when_to_apply": "When the story involves processing that runs outside the request/response cycle",
+      "sizing": [
+        { "size": "M",  "score": 3, "criteria": "Event-driven process (triggered by a domain event or message)" },
+        { "size": "L",  "score": 5, "criteria": "Scheduled/batch process (runs on a time trigger)" },
+        { "size": "XL", "score": 8, "criteria": "Manually triggered or external independent process (e.g., ETL initiated by operator)" }
+      ]
+    },
+    {
+      "id": 9,
+      "code": "D09",
+      "name": "Notifications",
+      "group": "functional",
+      "cv_pct": 13.5,
+      "cv_status": "stable",
+      "cv_note": "Score XS(1) per distinct notification type × event combination",
+      "when_to_apply": "When the story sends notifications (email, push, SMS, in-app) to users or systems",
+      "sizing": [
+        { "size": "XS", "score": 1, "criteria": "1 point per unique notification type × triggering event combination" }
+      ]
+    },
+    {
+      "id": 10,
+      "code": "D10",
+      "name": "Audits",
+      "group": "functional",
+      "cv_pct": 13.2,
+      "cv_status": "stable",
+      "cv_note": "Score XS(1) per audited entity — most stable functional dimension",
+      "when_to_apply": "When the story requires audit trail, logging, or traceability of changes to entities",
+      "sizing": [
+        { "size": "XS", "score": 1, "criteria": "1 point per entity whose changes must be audited/logged" }
+      ]
+    },
+    {
+      "id": 11,
+      "code": "D11",
+      "name": "Quality Attributes",
+      "group": "non-functional",
+      "cv_pct": 22.5,
+      "cv_status": "moderate",
+      "cv_note": "Exclusive to BCP Plus. Only score when requirements EXCEED standard expectations",
+      "when_to_apply": "When the story has explicit non-standard performance, reliability, scalability, or availability requirements",
+      "sizing": [
+        { "size": "XS", "score": 1, "criteria": "Standard: ~3s response time, 99% uptime — baseline expectation" },
+        { "size": "S",  "score": 2, "criteria": "<1s response, 99.5% uptime" },
+        { "size": "M",  "score": 3, "criteria": "<500ms response, 99.9% uptime, distributed tracing required" },
+        { "size": "L",  "score": 5, "criteria": "<200ms response, 99.95% uptime, chaos engineering required" },
+        { "size": "XL", "score": 8, "criteria": "<100ms response, 99.99%+ uptime, multi-region active-active" }
+      ]
+    },
+    {
+      "id": 12,
+      "code": "D12",
+      "name": "Security & Compliance",
+      "group": "non-functional",
+      "cv_pct": 10.5,
+      "cv_status": "stable",
+      "cv_note": "Exclusive to BCP Plus. Most stable NFR dimension. Only score above standard baseline",
+      "when_to_apply": "When the story has security controls or compliance requirements beyond HTTPS + basic auth",
+      "sizing": [
+        { "size": "XS", "score": 1, "criteria": "Baseline: HTTPS + password hashing — standard for any web system" },
+        { "size": "S",  "score": 2, "criteria": "RBAC + session management" },
+        { "size": "M",  "score": 3, "criteria": "MFA, OAuth/OIDC, LGPD/GDPR data handling" },
+        { "size": "L",  "score": 5, "criteria": "PKI, ABAC, SAST/DAST pipeline, HIPAA/SOX/PCI-DSS compliance" },
+        { "size": "XL", "score": 8, "criteria": "HSM, zero-trust architecture, SOC integration, PCI-DSS Level 1, FedRAMP" }
+      ]
+    },
+    {
+      "id": 13,
+      "code": "D13",
+      "name": "UX & Accessibility",
+      "group": "non-functional",
+      "cv_pct": 9.8,
+      "cv_status": "stable",
+      "cv_note": "Exclusive to BCP Plus. Most stable dimension overall (9.8% CV). Only score above standard",
+      "when_to_apply": "When the story has explicit UX quality, accessibility, or internationalization requirements",
+      "sizing": [
+        { "size": "XS", "score": 1, "criteria": "Standard internal tool — no explicit UX/a11y requirements" },
+        { "size": "S",  "score": 2, "criteria": "Keyboard navigation support, semantic HTML" },
+        { "size": "M",  "score": 3, "criteria": "PWA capabilities, WCAG 2.0 Level A, single additional language" },
+        { "size": "L",  "score": 5, "criteria": "WCAG 2.1 Level AA, RTL support, 3–5 languages" },
+        { "size": "XL", "score": 8, "criteria": "WCAG 2.1 Level AAA, 10+ languages, voice/gesture interaction, AI personalization" }
+      ]
+    }
+  ]
+}
